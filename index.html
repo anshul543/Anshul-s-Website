@@ -18,16 +18,25 @@
     <div class="nebula-dust"></div>
   </div>
 
+  <!-- Top Navigation Bar -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="default.asp" class="nav-title">
+      <a href="index.html" class="nav-title">
         <h1>Anshul's<strong> </strong>Website</h1>
       </a>
 
       <nav>
         <ul class="nav-links">
           <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="projects.html">Dataset App</a></li>
+
+          <!-- Projects Dropdown -->
+          <li class="dropdown">
+            <a href="projects.html" class="dropdown-toggle">Projects ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="projects.html">Dataset App</a></li>
+              <li><a href="zombie.html">Zombie Apocalypse Survivor</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
     </div>
