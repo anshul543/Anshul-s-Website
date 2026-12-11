@@ -126,13 +126,13 @@ body {
 }
 
 /* ==========================================================================
-   TOP NAV BAR
+   TOP NAV BAR & DROPDOWN MENU
    ========================================================================== */
 .navbar {
   position: sticky;
   top: 0;
   width: 100%;
-  background-color: rgba(8, 6, 20, 0.65);
+  background-color: rgba(8, 6, 20, 0.72);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   z-index: 100;
@@ -148,7 +148,6 @@ body {
   gap: 1rem;
 }
 
-/* Big Title with Subtle Monochromatic Ice-Blue Shimmer */
 .nav-title {
   text-decoration: none;
   display: inline-block;
@@ -196,25 +195,27 @@ body {
 .nav-links {
   list-style: none;
   display: flex;
+  align-items: center;
   gap: 1.75rem;
 }
 
-.nav-links a {
+.nav-links > li > a {
   position: relative;
   text-decoration: none;
   color: #e2e8f0;
   font-size: 1rem;
   font-weight: 600;
-  padding: 0.25rem 0;
+  padding: 0.35rem 0;
+  display: inline-block;
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+.nav-links > li > a:hover,
+.nav-links > li > a.active {
   color: #ffffff;
 }
 
-.nav-links a::after {
+.nav-links > li > a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -225,18 +226,91 @@ body {
   transition: width 0.25s ease;
 }
 
-.nav-links a:hover::after,
-.nav-links a.active::after {
+.nav-links > li > a:hover::after,
+.nav-links > li > a.active::after {
   width: 100%;
 }
 
+/* Dropdown Container */
+.dropdown {
+  position: relative;
+}
+
+/* Dropdown Panel */
+.dropdown-menu {
+  list-style: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 245px;
+  padding: 0.5rem;
+  margin-top: 0.55rem;
+  background: rgba(12, 10, 28, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+
+  /* Hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  z-index: 200;
+}
+
+/* Invisible bridge so hover doesn't break when moving mouse down */
+.dropdown::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 14px;
+}
+
+/* Show menu on hover or keyboard focus */
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+  background-color: rgba(125, 211, 252, 0.14);
+  color: #ffffff;
+  padding-left: 1.15rem;
+}
+
+.dropdown-menu li a.active {
+  background-color: rgba(125, 211, 252, 0.2);
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
 /* ==========================================================================
-   PAGE CONTENT
+   PAGE CONTENT & PROJECTS SHOWCASE
    ========================================================================== */
 .content {
   max-width: 1100px;
   margin: 2.5rem auto;
   padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
@@ -247,11 +321,63 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
 }
 
-@media (max-width: 600px) {
-  .nav-container {
-    flex-direction: column;
-    text-align: center;
-  }
+.page-heading {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  text-shadow: 0 2px 14px rgba(125, 211, 252, 0.3);
+}
+
+.project-card {
+  background: rgba(12, 10, 28, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 252, 0.35);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  padding: 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.project-tag {
+  color: #7dd3fc;
+}
+
+.project-status {
+  color: #34d399;
+}
+
+.iframe-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #ffffff;
+  line-height: 0;
+}
+
+.iframe-wrapper iframe {
+  border: none;
+  max-width: 100%;
+  display: block;
 }
 
 .launch-btn {
@@ -272,4 +398,25 @@ body {
   background: rgba(125, 211, 252, 0.26);
   color: #ffffff;
   transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .nav-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .dropdown-menu {
+    right: 50%;
+    transform: translateX(50%) translateY(-8px);
+  }
+
+  .dropdown:hover .dropdown-menu,
+  .dropdown:focus-within .dropdown-menu {
+    transform: translateX(50%) translateY(0);
+  }
+
+  .project-card {
+    padding: 0.85rem;
+  }
 }
