@@ -126,7 +126,7 @@ body {
 }
 
 /* ==========================================================================
-   TOP NAV BAR & DROPDOWN MENU
+   TOP NAV BAR & HOVER-ONLY DROPDOWN MENU
    ========================================================================== */
 .navbar {
   position: sticky;
@@ -236,8 +236,9 @@ body {
   position: relative;
 }
 
-/* Dropdown Panel */
+/* Dropdown Panel (Hidden until hovered) */
 .dropdown-menu {
+  display: none;
   list-style: none;
   position: absolute;
   top: 100%;
@@ -245,21 +246,15 @@ body {
   min-width: 245px;
   padding: 0.5rem;
   margin-top: 0.55rem;
-  background: rgba(12, 10, 28, 0.92);
+  background: rgba(12, 10, 28, 0.95);
   backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
-
-  /* Hidden by default */
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
   z-index: 200;
 }
 
-/* Invisible bridge so hover doesn't break when moving mouse down */
+/* Invisible hover bridge so menu stays open as mouse moves down */
 .dropdown::before {
   content: "";
   position: absolute;
@@ -269,12 +264,13 @@ body {
   height: 14px;
 }
 
-/* Show menu on hover or keyboard focus */
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+/* Show menu ONLY on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  list-style: none;
 }
 
 .dropdown-menu li a {
@@ -408,12 +404,7 @@ body {
 
   .dropdown-menu {
     right: 50%;
-    transform: translateX(50%) translateY(-8px);
-  }
-
-  .dropdown:hover .dropdown-menu,
-  .dropdown:focus-within .dropdown-menu {
-    transform: translateX(50%) translateY(0);
+    transform: translateX(50%);
   }
 
   .project-card {
